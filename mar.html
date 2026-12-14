@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.sea">El mar hoy · Onada</title>
+  <meta name="description" content="Oleaje, viento y temperatura del agua de las playas de Barcelona, con datos de Open-Meteo." data-i18n-attr="content:desc.sea">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/mar.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="index.html">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span>Onada</span>
+    </a>
+
+    <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-principal" data-i18n="nav.menu">Menú</button>
+
+    <nav class="menu" id="menu-principal" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="playas.html" data-i18n="nav.beaches">Playas</a></li>
+        <li><a href="mar.html" data-i18n="nav.sea">Mar hoy</a></li>
+        <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="controles">
+      <label class="selector-idioma">
+        <span class="solo-lectores" data-i18n="ctl.lang">Idioma</span>
+        <select id="idioma">
+          <option value="es">ES</option>
+          <option value="ca">CA</option>
+          <option value="en">EN</option>
+        </select>
+      </label>
+      <button class="btn-icono" id="btn-tema" type="button" aria-pressed="false" aria-label="Cambiar entre tema claro y oscuro" data-i18n-attr="aria-label:ctl.theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+      <button class="btn-icono" id="btn-letra-menos" type="button" aria-label="Reducir el tamaño del texto" data-i18n-attr="aria-label:ctl.fontdown"><span aria-hidden="true">A-</span></button>
+      <button class="btn-icono" id="btn-letra-mas" type="button" aria-label="Aumentar el tamaño del texto" data-i18n-attr="aria-label:ctl.fontup"><span aria-hidden="true">A+</span></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion" aria-labelledby="titulo-mar">
+      <h1 id="titulo-mar" data-i18n="sea.h1">El mar hoy</h1>
+      <p class="lead" data-i18n="sea.lead">Elige una playa y consulta el tiempo y el mar ahora mismo.</p>
+
+      <div class="selector-playa">
+        <div class="campo">
+          <label for="playa" data-i18n="sea.beach.label">Playa</label>
+          <select id="playa" name="playa">
+          <option value="sant-sebastia">Sant Sebastià</option>
+          <option value="barceloneta">Barceloneta</option>
+          <option value="nova-icaria">Nova Icària</option>
+          <option value="bogatell">Bogatell</option>
+          <option value="mar-bella">Mar Bella</option>
+          <option value="nova-mar-bella">Nova Mar Bella</option>
+          </select>
+        </div>
+        <button class="boton" id="btn-actualizar" type="button" data-i18n="sea.refresh">Actualizar datos</button>
+      </div>
+
+      <p class="estado" id="estado" role="status" aria-live="polite" hidden></p>
+
+      <div class="resultado" id="resultado" hidden>
+        <h2 id="nombre-playa">…</h2>
+        <p class="nota" id="hora-datos"></p>
+        <ul class="datos">
+          <li class="dato"><span class="dato__etiqueta" data-i18n="sea.card.air">Aire</span><span class="dato__valor" id="v-aire">-</span></li>
+          <li class="dato"><span class="dato__etiqueta" data-i18n="sea.card.wind">Viento</span><span class="dato__valor" id="v-viento">-</span></li>
+          <li class="dato"><span class="dato__etiqueta" data-i18n="sea.card.sky">Cielo</span><span class="dato__valor" id="v-cielo">-</span></li>
+          <li class="dato"><span class="dato__etiqueta" data-i18n="sea.card.waves">Oleaje</span><span class="dato__valor" id="v-ola">-</span></li>
+          <li class="dato"><span class="dato__etiqueta" data-i18n="sea.card.period">Periodo de la ola</span><span class="dato__valor" id="v-periodo">-</span></li>
+          <li class="dato"><span class="dato__etiqueta" data-i18n="sea.card.water">Agua</span><span class="dato__valor" id="v-agua">-</span></li>
+        </ul>
+        <p class="chip" id="estado-mar" hidden></p>
+        <p class="nota" data-i18n="sea.waves.note">El oleaje y la temperatura del agua vienen de un modelo marino de baja resolución (celdas de varios kilómetros): son una referencia para la zona, no una medición de cada playa.</p>
+      </div>
+
+      <p class="aviso-texto" data-i18n="sea.disclaimer">Datos orientativos. Sigue siempre la bandera de la playa y las indicaciones de los socorristas.</p>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-banderas">
+      <h2 id="titulo-banderas" data-i18n="sea.flags.h2">Qué significa cada bandera</h2>
+      <table class="tabla tabla--simple">
+        <caption data-i18n="sea.flags.caption">Banderas de baño</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="sea.flags.th.flag">Bandera</th>
+            <th scope="col" data-i18n="sea.flags.th.meaning">Significado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="bandera bandera--verde" aria-hidden="true"></span> <span data-i18n="flag.green">Verde</span></th>
+            <td data-i18n="flag.green.m">Baño permitido en buenas condiciones.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="bandera bandera--amarilla" aria-hidden="true"></span> <span data-i18n="flag.yellow">Amarilla</span></th>
+            <td data-i18n="flag.yellow.m">Precaución: baño con riesgo, atiende a los socorristas.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="bandera bandera--roja" aria-hidden="true"></span> <span data-i18n="flag.red">Roja</span></th>
+            <td data-i18n="flag.red.m">Baño prohibido.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p data-i18n="footer.project">Proyecto del módulo M04 Lenguajes de marcas · La Salle FP Online</p>
+    <p><a href="https://open-meteo.com/" rel="noopener" data-i18n="footer.data">Datos del tiempo y del mar: Open-Meteo.com (licencia CC BY 4.0)</a></p>
+  </footer>
+</body>
+</html>

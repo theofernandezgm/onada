@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.home">Onada · El mar de Barcelona hoy</title>
+  <meta name="description" content="Onada reúne las playas de Barcelona y muestra el oleaje, el viento y la temperatura del agua en tiempo real." data-i18n-attr="content:desc.home">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="index.html">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span>Onada</span>
+    </a>
+
+    <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-principal" data-i18n="nav.menu">Menú</button>
+
+    <nav class="menu" id="menu-principal" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="playas.html" data-i18n="nav.beaches">Playas</a></li>
+        <li><a href="mar.html" data-i18n="nav.sea">Mar hoy</a></li>
+        <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="controles">
+      <label class="selector-idioma">
+        <span class="solo-lectores" data-i18n="ctl.lang">Idioma</span>
+        <select id="idioma">
+          <option value="es">ES</option>
+          <option value="ca">CA</option>
+          <option value="en">EN</option>
+        </select>
+      </label>
+      <button class="btn-icono" id="btn-tema" type="button" aria-pressed="false" aria-label="Cambiar entre tema claro y oscuro" data-i18n-attr="aria-label:ctl.theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+      <button class="btn-icono" id="btn-letra-menos" type="button" aria-label="Reducir el tamaño del texto" data-i18n-attr="aria-label:ctl.fontdown"><span aria-hidden="true">A-</span></button>
+      <button class="btn-icono" id="btn-letra-mas" type="button" aria-label="Aumentar el tamaño del texto" data-i18n-attr="aria-label:ctl.fontup"><span aria-hidden="true">A+</span></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="hero__texto">
+        <h1 id="titulo-hero" data-i18n="home.h1">Mira el mar antes de bajar a la playa</h1>
+        <p class="hero__lead" data-i18n="home.lead">Onada reúne las playas de Barcelona y te muestra el oleaje, el viento y la temperatura del agua en tiempo real.</p>
+        <div class="hero__acciones">
+          <a class="boton" href="mar.html" data-i18n="home.cta.sea">Ver el mar hoy</a>
+          <a class="boton boton--secundario" href="playas.html" data-i18n="home.cta.beaches">Explorar playas</a>
+        </div>
+      </div>
+      <div class="olas" aria-hidden="true"></div>
+    </section>
+
+    <section class="seccion seccion--doble" aria-labelledby="titulo-que-es">
+      <div>
+        <h2 id="titulo-que-es" data-i18n="home.about.h2">Qué es Onada</h2>
+        <p data-i18n="home.about.p1">Onada es una web sencilla y gratuita para quien va a la playa en Barcelona: surfistas, nadadores, familias o gente que solo quiere pasear.</p>
+        <p data-i18n="home.about.p2">Reunimos en un solo sitio la información básica de seis playas de la ciudad y los datos del mar de hoy.</p>
+      </div>
+      <figure class="ilustracion">
+        <img src="assets/img/ilustracion-playa.svg" width="480" height="320" alt="Ilustración de una playa con sol, sombrilla y olas" data-i18n-attr="alt:img.beach.alt">
+      </figure>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-como">
+      <h2 id="titulo-como" data-i18n="home.how.h2">Cómo funciona</h2>
+      <ol class="pasos">
+        <li class="tarjeta">
+          <h3 data-i18n="home.step1.h3">Elige playa</h3>
+          <p data-i18n="home.step1.p">Filtra y ordena las seis playas por distrito, nombre o longitud.</p>
+        </li>
+        <li class="tarjeta">
+          <h3 data-i18n="home.step2.h3">Consulta el mar</h3>
+          <p data-i18n="home.step2.p">Pedimos a Open-Meteo el oleaje, el viento y la temperatura del agua.</p>
+        </li>
+        <li class="tarjeta">
+          <h3 data-i18n="home.step3.h3">Decide con calma</h3>
+          <p data-i18n="home.step3.p">Compara y, si dudas, sigue siempre la bandera y a los socorristas.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="seccion aviso" aria-labelledby="titulo-bandera">
+      <h2 id="titulo-bandera" data-i18n="home.safety.h2">La bandera manda</h2>
+      <p data-i18n="home.safety.p">Onada ofrece datos orientativos. La señal oficial de la playa y las indicaciones de los socorristas siempre tienen prioridad.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p data-i18n="footer.project">Proyecto del módulo M04 Lenguajes de marcas · La Salle FP Online</p>
+    <p><a href="https://open-meteo.com/" rel="noopener" data-i18n="footer.data">Datos del tiempo y del mar: Open-Meteo.com (licencia CC BY 4.0)</a></p>
+  </footer>
+</body>
+</html>

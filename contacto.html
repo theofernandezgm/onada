@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.contact">Contacto · Onada</title>
+  <meta name="description" content="Formulario de contacto de Onada (demo, no envía datos)." data-i18n-attr="content:desc.contact">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/contacto.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="index.html">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span>Onada</span>
+    </a>
+
+    <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-principal" data-i18n="nav.menu">Menú</button>
+
+    <nav class="menu" id="menu-principal" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="playas.html" data-i18n="nav.beaches">Playas</a></li>
+        <li><a href="mar.html" data-i18n="nav.sea">Mar hoy</a></li>
+        <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="controles">
+      <label class="selector-idioma">
+        <span class="solo-lectores" data-i18n="ctl.lang">Idioma</span>
+        <select id="idioma">
+          <option value="es">ES</option>
+          <option value="ca">CA</option>
+          <option value="en">EN</option>
+        </select>
+      </label>
+      <button class="btn-icono" id="btn-tema" type="button" aria-pressed="false" aria-label="Cambiar entre tema claro y oscuro" data-i18n-attr="aria-label:ctl.theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+      <button class="btn-icono" id="btn-letra-menos" type="button" aria-label="Reducir el tamaño del texto" data-i18n-attr="aria-label:ctl.fontdown"><span aria-hidden="true">A-</span></button>
+      <button class="btn-icono" id="btn-letra-mas" type="button" aria-label="Aumentar el tamaño del texto" data-i18n-attr="aria-label:ctl.fontup"><span aria-hidden="true">A+</span></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion seccion--estrecha" aria-labelledby="titulo-contacto">
+      <h1 id="titulo-contacto" data-i18n="contact.h1">Contacto</h1>
+      <p class="lead" data-i18n="contact.lead">¿Falta una playa, hay un dato incorrecto o quieres proponer algo? Escríbenos. Es una demo: el formulario no envía datos a ningún servidor.</p>
+
+      <form class="formulario" id="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre" data-i18n="form.name">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="60" autocomplete="name" placeholder="Tu nombre" data-i18n-attr="placeholder:form.name.ph">
+          <p class="error" id="error-nombre" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="correo" data-i18n="form.email">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" required pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="nombre@correo.com" autocomplete="email" placeholder="nombre@correo.com" data-i18n-attr="placeholder:form.email.ph">
+          <p class="error" id="error-correo" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="tipo" data-i18n="form.type">Tipo de consulta</label>
+          <select id="tipo" name="tipo" required>
+            <option value="" data-i18n="form.type.ph">Elige una opción</option>
+            <option value="playa" data-i18n="form.type.beach">Sugerir una playa</option>
+            <option value="dato" data-i18n="form.type.data">Corregir un dato</option>
+            <option value="otra" data-i18n="form.type.other">Otra consulta</option>
+          </select>
+          <p class="error" id="error-tipo" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje" data-i18n="form.msg">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" maxlength="300" placeholder="Escribe tu mensaje (entre 10 y 300 caracteres)" data-i18n-attr="placeholder:form.msg.ph"></textarea>
+          <p class="nota" id="contador-mensaje" aria-live="off"></p>
+          <p class="error" id="error-mensaje" aria-live="polite"></p>
+        </div>
+
+        <div class="campo campo--check">
+          <input type="checkbox" id="acepto" name="acepto" required>
+          <label for="acepto" data-i18n="form.consent">Acepto que mi mensaje se use solo para responderme.</label>
+          <p class="error" id="error-acepto" aria-live="polite"></p>
+        </div>
+
+        <div class="acciones">
+          <button class="boton" type="submit" data-i18n="form.send">Enviar mensaje</button>
+          <button class="boton boton--secundario" type="reset" data-i18n="form.reset">Borrar</button>
+        </div>
+
+        <p class="exito" id="exito" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p data-i18n="footer.project">Proyecto del módulo M04 Lenguajes de marcas · La Salle FP Online</p>
+    <p><a href="https://open-meteo.com/" rel="noopener" data-i18n="footer.data">Datos del tiempo y del mar: Open-Meteo.com (licencia CC BY 4.0)</a></p>
+  </footer>
+</body>
+</html>

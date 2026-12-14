@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.beaches">Playas · Onada</title>
+  <meta name="description" content="Seis playas urbanas de Barcelona: busca, filtra por distrito y ordena por longitud." data-i18n-attr="content:desc.beaches">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/playas.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="index.html">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span>Onada</span>
+    </a>
+
+    <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-principal" data-i18n="nav.menu">Menú</button>
+
+    <nav class="menu" id="menu-principal" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="playas.html" data-i18n="nav.beaches">Playas</a></li>
+        <li><a href="mar.html" data-i18n="nav.sea">Mar hoy</a></li>
+        <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="controles">
+      <label class="selector-idioma">
+        <span class="solo-lectores" data-i18n="ctl.lang">Idioma</span>
+        <select id="idioma">
+          <option value="es">ES</option>
+          <option value="ca">CA</option>
+          <option value="en">EN</option>
+        </select>
+      </label>
+      <button class="btn-icono" id="btn-tema" type="button" aria-pressed="false" aria-label="Cambiar entre tema claro y oscuro" data-i18n-attr="aria-label:ctl.theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+      <button class="btn-icono" id="btn-letra-menos" type="button" aria-label="Reducir el tamaño del texto" data-i18n-attr="aria-label:ctl.fontdown"><span aria-hidden="true">A-</span></button>
+      <button class="btn-icono" id="btn-letra-mas" type="button" aria-label="Aumentar el tamaño del texto" data-i18n-attr="aria-label:ctl.fontup"><span aria-hidden="true">A+</span></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion" aria-labelledby="titulo-playas">
+      <h1 id="titulo-playas" data-i18n="beaches.h1">Playas de Barcelona</h1>
+      <p class="lead" data-i18n="beaches.lead">Seis playas de la ciudad, de oeste a este. Busca por nombre, filtra por distrito u ordena por longitud.</p>
+
+      <button class="boton boton--secundario" id="btn-filtros" type="button" aria-expanded="true" aria-controls="panel-filtros" data-i18n="beaches.filters.hide">Ocultar filtros</button>
+
+      <div class="filtros" id="panel-filtros" role="search">
+        <div class="campo">
+          <label for="buscar" data-i18n="beaches.search.label">Buscar playa</label>
+          <input type="search" id="buscar" name="buscar" placeholder="Por ejemplo: Bogatell" data-i18n-attr="placeholder:beaches.search.ph" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="distrito" data-i18n="beaches.district.label">Distrito</label>
+          <select id="distrito" name="distrito">
+            <option value="todos" data-i18n="beaches.district.all">Todos</option>
+            <option value="ciutat-vella">Ciutat Vella</option>
+            <option value="sant-marti">Sant Martí</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="orden" data-i18n="beaches.sort.label">Ordenar por</label>
+          <select id="orden" name="orden">
+            <option value="nombre" data-i18n="beaches.sort.name">Nombre (A-Z)</option>
+            <option value="longitud-asc" data-i18n="beaches.sort.lenasc">Longitud (de menor a mayor)</option>
+            <option value="longitud-desc" data-i18n="beaches.sort.lendesc">Longitud (de mayor a menor)</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="contador" id="contador" role="status" aria-live="polite"></p>
+
+      <table class="tabla" id="tabla-playas">
+        <caption data-i18n="beaches.caption">Playas urbanas de Barcelona</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="beaches.th.name">Playa</th>
+            <th scope="col" data-i18n="beaches.th.district">Distrito</th>
+            <th scope="col" data-i18n="beaches.th.length">Longitud (m)</th>
+            <th scope="col" data-i18n="beaches.th.vibe">Ambiente</th>
+            <th scope="col" data-i18n="beaches.th.sea">Mar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-nombre="Sant Sebastià" data-distrito="ciutat-vella" data-longitud="660">
+            <th scope="row">Sant Sebastià</th>
+            <td data-label="Distrito" data-i18n-attr="data-label:beaches.th.district">Ciutat Vella</td>
+            <td data-label="Longitud (m)" data-i18n-attr="data-label:beaches.th.length" class="num">660</td>
+            <td data-label="Ambiente" data-i18n-attr="data-label:beaches.th.vibe" data-i18n="vibe.sant-sebastia">Tradición marinera y clubes náuticos</td>
+            <td data-label="Mar" data-i18n-attr="data-label:beaches.th.sea"><a href="mar.html?playa=sant-sebastia" data-i18n="beaches.link">Ver el mar</a></td>
+          </tr>
+          <tr data-nombre="Barceloneta" data-distrito="ciutat-vella" data-longitud="422">
+            <th scope="row">Barceloneta</th>
+            <td data-label="Distrito" data-i18n-attr="data-label:beaches.th.district">Ciutat Vella</td>
+            <td data-label="Longitud (m)" data-i18n-attr="data-label:beaches.th.length" class="num">422</td>
+            <td data-label="Ambiente" data-i18n-attr="data-label:beaches.th.vibe" data-i18n="vibe.barceloneta">La más antigua y concurrida</td>
+            <td data-label="Mar" data-i18n-attr="data-label:beaches.th.sea"><a href="mar.html?playa=barceloneta" data-i18n="beaches.link">Ver el mar</a></td>
+          </tr>
+          <tr data-nombre="Nova Icària" data-distrito="sant-marti" data-longitud="415">
+            <th scope="row">Nova Icària</th>
+            <td data-label="Distrito" data-i18n-attr="data-label:beaches.th.district">Sant Martí</td>
+            <td data-label="Longitud (m)" data-i18n-attr="data-label:beaches.th.length" class="num">415</td>
+            <td data-label="Ambiente" data-i18n-attr="data-label:beaches.th.vibe" data-i18n="vibe.nova-icaria">Tranquila y familiar</td>
+            <td data-label="Mar" data-i18n-attr="data-label:beaches.th.sea"><a href="mar.html?playa=nova-icaria" data-i18n="beaches.link">Ver el mar</a></td>
+          </tr>
+          <tr data-nombre="Bogatell" data-distrito="sant-marti" data-longitud="702">
+            <th scope="row">Bogatell</th>
+            <td data-label="Distrito" data-i18n-attr="data-label:beaches.th.district">Sant Martí</td>
+            <td data-label="Longitud (m)" data-i18n-attr="data-label:beaches.th.length" class="num">702</td>
+            <td data-label="Ambiente" data-i18n-attr="data-label:beaches.th.vibe" data-i18n="vibe.bogatell">Deportiva, con zonas de ocio</td>
+            <td data-label="Mar" data-i18n-attr="data-label:beaches.th.sea"><a href="mar.html?playa=bogatell" data-i18n="beaches.link">Ver el mar</a></td>
+          </tr>
+          <tr data-nombre="Mar Bella" data-distrito="sant-marti" data-longitud="512">
+            <th scope="row">Mar Bella</th>
+            <td data-label="Distrito" data-i18n-attr="data-label:beaches.th.district">Sant Martí</td>
+            <td data-label="Longitud (m)" data-i18n-attr="data-label:beaches.th.length" class="num">512</td>
+            <td data-label="Ambiente" data-i18n-attr="data-label:beaches.th.vibe" data-i18n="vibe.mar-bella">Joven, con zona naturista</td>
+            <td data-label="Mar" data-i18n-attr="data-label:beaches.th.sea"><a href="mar.html?playa=mar-bella" data-i18n="beaches.link">Ver el mar</a></td>
+          </tr>
+          <tr data-nombre="Nova Mar Bella" data-distrito="sant-marti" data-longitud="420">
+            <th scope="row">Nova Mar Bella</th>
+            <td data-label="Distrito" data-i18n-attr="data-label:beaches.th.district">Sant Martí</td>
+            <td data-label="Longitud (m)" data-i18n-attr="data-label:beaches.th.length" class="num">420</td>
+            <td data-label="Ambiente" data-i18n-attr="data-label:beaches.th.vibe" data-i18n="vibe.nova-mar-bella">Tranquila y menos concurrida</td>
+            <td data-label="Mar" data-i18n-attr="data-label:beaches.th.sea"><a href="mar.html?playa=nova-mar-bella" data-i18n="beaches.link">Ver el mar</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="vacio" id="sin-resultados" data-i18n="beaches.none" hidden>Ninguna playa coincide con tu búsqueda.</p>
+      <p class="nota" data-i18n="beaches.note">Longitudes aproximadas: las fuentes consultadas difieren en algunos metros.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p data-i18n="footer.project">Proyecto del módulo M04 Lenguajes de marcas · La Salle FP Online</p>
+    <p><a href="https://open-meteo.com/" rel="noopener" data-i18n="footer.data">Datos del tiempo y del mar: Open-Meteo.com (licencia CC BY 4.0)</a></p>
+  </footer>
+</body>
+</html>
