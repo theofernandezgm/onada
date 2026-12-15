@@ -1,0 +1,485 @@
+/* ==========================================================
+   i18n.js
+   Diccionario de traducciones (es, ca, en) y funciones para
+   aplicarlas a toda la pagina. Se carga antes que main.js.
+   ========================================================== */
+
+const IDIOMAS = ["es", "ca", "en"];
+
+const TRADUCCIONES = {
+  es: {
+    "title.home": "Onada · El mar de Barcelona hoy",
+    "desc.home": "Onada reúne las playas de Barcelona y muestra el oleaje, el viento y la temperatura del agua en tiempo real.",
+    "desc.beaches": "Seis playas urbanas de Barcelona: busca, filtra por distrito y ordena por longitud.",
+    "desc.sea": "Oleaje, viento y temperatura del agua de las playas de Barcelona, con datos de Open-Meteo.",
+    "desc.contact": "Formulario de contacto de Onada (demo, no envía datos).",
+    "title.beaches": "Playas · Onada",
+    "title.sea": "El mar hoy · Onada",
+    "title.contact": "Contacto · Onada",
+
+    "skip": "Saltar al contenido",
+    "nav.label": "Navegación principal",
+    "nav.menu": "Menú",
+    "nav.home": "Inicio",
+    "nav.beaches": "Playas",
+    "nav.sea": "Mar hoy",
+    "nav.contact": "Contacto",
+    "ctl.lang": "Idioma",
+    "ctl.theme": "Cambiar entre tema claro y oscuro",
+    "ctl.fontdown": "Reducir el tamaño del texto",
+    "ctl.fontup": "Aumentar el tamaño del texto",
+    "footer.project": "Proyecto del módulo M04 Lenguajes de marcas · La Salle FP Online",
+    "footer.data": "Datos del tiempo y del mar: Open-Meteo.com (licencia CC BY 4.0)",
+
+    "home.h1": "Mira el mar antes de bajar a la playa",
+    "home.lead": "Onada reúne las playas de Barcelona y te muestra el oleaje, el viento y la temperatura del agua en tiempo real.",
+    "home.cta.sea": "Ver el mar hoy",
+    "home.cta.beaches": "Explorar playas",
+    "home.about.h2": "Qué es Onada",
+    "home.about.p1": "Onada es una web sencilla y gratuita para quien va a la playa en Barcelona: surfistas, nadadores, familias o gente que solo quiere pasear.",
+    "home.about.p2": "Reunimos en un solo sitio la información básica de seis playas de la ciudad y los datos del mar de hoy.",
+    "img.beach.alt": "Ilustración de una playa con sol, sombrilla y olas",
+    "home.how.h2": "Cómo funciona",
+    "home.step1.h3": "Elige playa",
+    "home.step1.p": "Filtra y ordena las seis playas por distrito, nombre o longitud.",
+    "home.step2.h3": "Consulta el mar",
+    "home.step2.p": "Pedimos a Open-Meteo el oleaje, el viento y la temperatura del agua.",
+    "home.step3.h3": "Decide con calma",
+    "home.step3.p": "Compara y, si dudas, sigue siempre la bandera y a los socorristas.",
+    "home.safety.h2": "La bandera manda",
+    "home.safety.p": "Onada ofrece datos orientativos. La señal oficial de la playa y las indicaciones de los socorristas siempre tienen prioridad.",
+
+    "beaches.h1": "Playas de Barcelona",
+    "beaches.lead": "Seis playas de la ciudad, de oeste a este. Busca por nombre, filtra por distrito u ordena por longitud.",
+    "beaches.filters.hide": "Ocultar filtros",
+    "beaches.filters.show": "Mostrar filtros",
+    "beaches.search.label": "Buscar playa",
+    "beaches.search.ph": "Por ejemplo: Bogatell",
+    "beaches.district.label": "Distrito",
+    "beaches.district.all": "Todos",
+    "beaches.sort.label": "Ordenar por",
+    "beaches.sort.name": "Nombre (A-Z)",
+    "beaches.sort.lenasc": "Longitud (de menor a mayor)",
+    "beaches.sort.lendesc": "Longitud (de mayor a menor)",
+    "beaches.caption": "Playas urbanas de Barcelona",
+    "beaches.th.name": "Playa",
+    "beaches.th.district": "Distrito",
+    "beaches.th.length": "Longitud (m)",
+    "beaches.th.vibe": "Ambiente",
+    "beaches.th.sea": "Mar",
+    "beaches.link": "Ver el mar",
+    "beaches.count": "Mostrando {n} de {total} playas",
+    "beaches.none": "Ninguna playa coincide con tu búsqueda.",
+    "beaches.note": "Longitudes aproximadas: las fuentes consultadas difieren en algunos metros.",
+    "vibe.sant-sebastia": "Tradición marinera y clubes náuticos",
+    "vibe.barceloneta": "La más antigua y concurrida",
+    "vibe.nova-icaria": "Tranquila y familiar",
+    "vibe.bogatell": "Deportiva, con zonas de ocio",
+    "vibe.mar-bella": "Joven, con zona naturista",
+    "vibe.nova-mar-bella": "Tranquila y menos concurrida",
+
+    "sea.h1": "El mar hoy",
+    "sea.lead": "Elige una playa y consulta el tiempo y el mar ahora mismo.",
+    "sea.beach.label": "Playa",
+    "sea.refresh": "Actualizar datos",
+    "sea.loading": "Cargando datos del mar…",
+    "sea.error": "No hemos podido obtener los datos ahora mismo. Comprueba tu conexión e inténtalo de nuevo.",
+    "sea.nowaves": "Sin datos de oleaje para este punto.",
+    "sea.updated": "Datos de las {hora}",
+    "sea.card.air": "Aire",
+    "sea.card.wind": "Viento",
+    "sea.card.sky": "Cielo",
+    "sea.card.waves": "Oleaje",
+    "sea.card.period": "Periodo de la ola",
+    "sea.card.water": "Agua",
+    "sea.state.label": "Referencia orientativa",
+    "sea.state.calm": "Mar en calma",
+    "sea.state.moderate": "Mar movida",
+    "sea.state.rough": "Mar agitada",
+    "sea.disclaimer": "Datos orientativos. Sigue siempre la bandera de la playa y las indicaciones de los socorristas.",
+    "sea.waves.note": "El oleaje y la temperatura del agua vienen de un modelo marino de baja resolución (celdas de varios kilómetros): son una referencia para la zona, no una medición de cada playa.",
+    "sea.flags.h2": "Qué significa cada bandera",
+    "sea.flags.caption": "Banderas de baño",
+    "sea.flags.th.flag": "Bandera",
+    "sea.flags.th.meaning": "Significado",
+    "flag.green": "Verde",
+    "flag.green.m": "Baño permitido en buenas condiciones.",
+    "flag.yellow": "Amarilla",
+    "flag.yellow.m": "Precaución: baño con riesgo, atiende a los socorristas.",
+    "flag.red": "Roja",
+    "flag.red.m": "Baño prohibido.",
+    "sky.clear": "Despejado",
+    "sky.partly": "Poco nuboso",
+    "sky.overcast": "Nublado",
+    "sky.fog": "Niebla",
+    "sky.drizzle": "Llovizna",
+    "sky.rain": "Lluvia",
+    "sky.snow": "Nieve",
+    "sky.showers": "Chubascos",
+    "sky.storm": "Tormenta",
+    "dir.N": "N", "dir.NE": "NE", "dir.E": "E", "dir.SE": "SE",
+    "dir.S": "S", "dir.SW": "SO", "dir.W": "O", "dir.NW": "NO",
+
+    "contact.h1": "Contacto",
+    "contact.lead": "¿Falta una playa, hay un dato incorrecto o quieres proponer algo? Escríbenos. Es una demo: el formulario no envía datos a ningún servidor.",
+    "form.name": "Nombre",
+    "form.name.ph": "Tu nombre",
+    "form.email": "Correo electrónico",
+    "form.email.ph": "nombre@correo.com",
+    "form.type": "Tipo de consulta",
+    "form.type.ph": "Elige una opción",
+    "form.type.beach": "Sugerir una playa",
+    "form.type.data": "Corregir un dato",
+    "form.type.other": "Otra consulta",
+    "form.msg": "Mensaje",
+    "form.msg.ph": "Escribe tu mensaje (entre 10 y 300 caracteres)",
+    "form.count": "{n} de 300 caracteres",
+    "form.consent": "Acepto que mi mensaje se use solo para responderme.",
+    "form.send": "Enviar mensaje",
+    "form.reset": "Borrar",
+    "err.required": "Este campo es obligatorio.",
+    "err.email": "Escribe un correo válido, por ejemplo nombre@correo.com.",
+    "err.min": "Escribe al menos {min} caracteres.",
+    "err.select": "Elige una opción de la lista.",
+    "err.consent": "Debes aceptar para continuar.",
+    "form.ok": "¡Gracias, {nombre}! Hemos recibido tu mensaje (demo: no se ha enviado a ningún servidor)."
+  },
+
+  ca: {
+    "title.home": "Onada · El mar de Barcelona avui",
+    "desc.home": "Onada reuneix les platges de Barcelona i mostra l'onatge, el vent i la temperatura de l'aigua en temps real.",
+    "desc.beaches": "Sis platges urbanes de Barcelona: cerca, filtra per districte i ordena per longitud.",
+    "desc.sea": "Onatge, vent i temperatura de l'aigua de les platges de Barcelona, amb dades d'Open-Meteo.",
+    "desc.contact": "Formulari de contacte d'Onada (demo, no envia dades).",
+    "title.beaches": "Platges · Onada",
+    "title.sea": "El mar avui · Onada",
+    "title.contact": "Contacte · Onada",
+
+    "skip": "Salta al contingut",
+    "nav.label": "Navegació principal",
+    "nav.menu": "Menú",
+    "nav.home": "Inici",
+    "nav.beaches": "Platges",
+    "nav.sea": "Mar avui",
+    "nav.contact": "Contacte",
+    "ctl.lang": "Idioma",
+    "ctl.theme": "Canvia entre tema clar i fosc",
+    "ctl.fontdown": "Redueix la mida del text",
+    "ctl.fontup": "Augmenta la mida del text",
+    "footer.project": "Projecte del mòdul M04 Llenguatges de marques · La Salle FP Online",
+    "footer.data": "Dades del temps i del mar: Open-Meteo.com (llicència CC BY 4.0)",
+
+    "home.h1": "Mira el mar abans de baixar a la platja",
+    "home.lead": "Onada reuneix les platges de Barcelona i et mostra l'onatge, el vent i la temperatura de l'aigua en temps real.",
+    "home.cta.sea": "Veure el mar avui",
+    "home.cta.beaches": "Explorar platges",
+    "home.about.h2": "Què és Onada",
+    "home.about.p1": "Onada és un web senzill i gratuït per a qui va a la platja a Barcelona: surfistes, nedadors, famílies o gent que només vol passejar.",
+    "home.about.p2": "Reunim en un sol lloc la informació bàsica de sis platges de la ciutat i les dades del mar d'avui.",
+    "img.beach.alt": "Il·lustració d'una platja amb sol, para-sol i onades",
+    "home.how.h2": "Com funciona",
+    "home.step1.h3": "Tria platja",
+    "home.step1.p": "Filtra i ordena les sis platges per districte, nom o longitud.",
+    "home.step2.h3": "Consulta el mar",
+    "home.step2.p": "Demanem a Open-Meteo l'onatge, el vent i la temperatura de l'aigua.",
+    "home.step3.h3": "Decideix amb calma",
+    "home.step3.p": "Compara i, si dubtes, segueix sempre la bandera i els socorristes.",
+    "home.safety.h2": "La bandera mana",
+    "home.safety.p": "Onada ofereix dades orientatives. El senyal oficial de la platja i les indicacions dels socorristes sempre tenen prioritat.",
+
+    "beaches.h1": "Platges de Barcelona",
+    "beaches.lead": "Sis platges de la ciutat, d'oest a est. Cerca per nom, filtra per districte o ordena per longitud.",
+    "beaches.filters.hide": "Amaga els filtres",
+    "beaches.filters.show": "Mostra els filtres",
+    "beaches.search.label": "Cerca una platja",
+    "beaches.search.ph": "Per exemple: Bogatell",
+    "beaches.district.label": "Districte",
+    "beaches.district.all": "Tots",
+    "beaches.sort.label": "Ordena per",
+    "beaches.sort.name": "Nom (A-Z)",
+    "beaches.sort.lenasc": "Longitud (de menor a major)",
+    "beaches.sort.lendesc": "Longitud (de major a menor)",
+    "beaches.caption": "Platges urbanes de Barcelona",
+    "beaches.th.name": "Platja",
+    "beaches.th.district": "Districte",
+    "beaches.th.length": "Longitud (m)",
+    "beaches.th.vibe": "Ambient",
+    "beaches.th.sea": "Mar",
+    "beaches.link": "Veure el mar",
+    "beaches.count": "Mostrant {n} de {total} platges",
+    "beaches.none": "Cap platja coincideix amb la teva cerca.",
+    "beaches.note": "Longituds aproximades: les fonts consultades difereixen en alguns metres.",
+    "vibe.sant-sebastia": "Tradició marinera i clubs nàutics",
+    "vibe.barceloneta": "La més antiga i concorreguda",
+    "vibe.nova-icaria": "Tranquil·la i familiar",
+    "vibe.bogatell": "Esportiva, amb zones d'oci",
+    "vibe.mar-bella": "Jove, amb zona naturista",
+    "vibe.nova-mar-bella": "Tranquil·la i menys concorreguda",
+
+    "sea.h1": "El mar avui",
+    "sea.lead": "Tria una platja i consulta el temps i el mar ara mateix.",
+    "sea.beach.label": "Platja",
+    "sea.refresh": "Actualitza les dades",
+    "sea.loading": "Carregant dades del mar…",
+    "sea.error": "No hem pogut obtenir les dades ara mateix. Comprova la connexió i torna-ho a provar.",
+    "sea.nowaves": "Sense dades d'onatge per a aquest punt.",
+    "sea.updated": "Dades de les {hora}",
+    "sea.card.air": "Aire",
+    "sea.card.wind": "Vent",
+    "sea.card.sky": "Cel",
+    "sea.card.waves": "Onatge",
+    "sea.card.period": "Període de l'ona",
+    "sea.card.water": "Aigua",
+    "sea.state.label": "Referència orientativa",
+    "sea.state.calm": "Mar en calma",
+    "sea.state.moderate": "Mar mogut",
+    "sea.state.rough": "Mar agitada",
+    "sea.disclaimer": "Dades orientatives. Segueix sempre la bandera de la platja i les indicacions dels socorristes.",
+    "sea.waves.note": "L'onatge i la temperatura de l'aigua venen d'un model marí de baixa resolució (cel·les de diversos quilòmetres): són una referència per a la zona, no un mesurament de cada platja.",
+    "sea.flags.h2": "Què significa cada bandera",
+    "sea.flags.caption": "Banderes de bany",
+    "sea.flags.th.flag": "Bandera",
+    "sea.flags.th.meaning": "Significat",
+    "flag.green": "Verda",
+    "flag.green.m": "Bany permès en bones condicions.",
+    "flag.yellow": "Groga",
+    "flag.yellow.m": "Precaució: bany amb risc, atén els socorristes.",
+    "flag.red": "Vermella",
+    "flag.red.m": "Bany prohibit.",
+    "sky.clear": "Serè",
+    "sky.partly": "Poc ennuvolat",
+    "sky.overcast": "Ennuvolat",
+    "sky.fog": "Boira",
+    "sky.drizzle": "Plugim",
+    "sky.rain": "Pluja",
+    "sky.snow": "Neu",
+    "sky.showers": "Ruixats",
+    "sky.storm": "Tempesta",
+    "dir.N": "N", "dir.NE": "NE", "dir.E": "E", "dir.SE": "SE",
+    "dir.S": "S", "dir.SW": "SO", "dir.W": "O", "dir.NW": "NO",
+
+    "contact.h1": "Contacte",
+    "contact.lead": "Falta una platja, hi ha una dada incorrecta o vols proposar alguna cosa? Escriu-nos. És una demo: el formulari no envia dades a cap servidor.",
+    "form.name": "Nom",
+    "form.name.ph": "El teu nom",
+    "form.email": "Correu electrònic",
+    "form.email.ph": "nom@correu.com",
+    "form.type": "Tipus de consulta",
+    "form.type.ph": "Tria una opció",
+    "form.type.beach": "Suggerir una platja",
+    "form.type.data": "Corregir una dada",
+    "form.type.other": "Una altra consulta",
+    "form.msg": "Missatge",
+    "form.msg.ph": "Escriu el teu missatge (entre 10 i 300 caràcters)",
+    "form.count": "{n} de 300 caràcters",
+    "form.consent": "Accepto que el meu missatge s'utilitzi només per respondre'm.",
+    "form.send": "Envia el missatge",
+    "form.reset": "Esborra",
+    "err.required": "Aquest camp és obligatori.",
+    "err.email": "Escriu un correu vàlid, per exemple nom@correu.com.",
+    "err.min": "Escriu almenys {min} caràcters.",
+    "err.select": "Tria una opció de la llista.",
+    "err.consent": "Has d'acceptar per continuar.",
+    "form.ok": "Gràcies, {nombre}! Hem rebut el teu missatge (demo: no s'ha enviat a cap servidor)."
+  },
+
+  en: {
+    "title.home": "Onada · Barcelona's sea today",
+    "desc.home": "Onada gathers Barcelona's beaches and shows waves, wind and water temperature in real time.",
+    "desc.beaches": "Six urban beaches in Barcelona: search, filter by district and sort by length.",
+    "desc.sea": "Waves, wind and water temperature at Barcelona's beaches, with data from Open-Meteo.",
+    "desc.contact": "Onada contact form (demo, it does not send data).",
+    "title.beaches": "Beaches · Onada",
+    "title.sea": "The sea today · Onada",
+    "title.contact": "Contact · Onada",
+
+    "skip": "Skip to content",
+    "nav.label": "Main navigation",
+    "nav.menu": "Menu",
+    "nav.home": "Home",
+    "nav.beaches": "Beaches",
+    "nav.sea": "Sea today",
+    "nav.contact": "Contact",
+    "ctl.lang": "Language",
+    "ctl.theme": "Switch between light and dark theme",
+    "ctl.fontdown": "Decrease text size",
+    "ctl.fontup": "Increase text size",
+    "footer.project": "Project for module M04 Markup Languages · La Salle FP Online",
+    "footer.data": "Weather and sea data: Open-Meteo.com (CC BY 4.0 license)",
+
+    "home.h1": "Check the sea before you hit the beach",
+    "home.lead": "Onada gathers Barcelona's beaches and shows you waves, wind and water temperature in real time.",
+    "home.cta.sea": "See the sea today",
+    "home.cta.beaches": "Explore beaches",
+    "home.about.h2": "What is Onada",
+    "home.about.p1": "Onada is a simple, free website for anyone heading to the beach in Barcelona: surfers, swimmers, families or people who just want a stroll.",
+    "home.about.p2": "It gathers the basics of six city beaches and today's sea data in one place.",
+    "img.beach.alt": "Illustration of a beach with sun, umbrella and waves",
+    "home.how.h2": "How it works",
+    "home.step1.h3": "Pick a beach",
+    "home.step1.p": "Filter and sort the six beaches by district, name or length.",
+    "home.step2.h3": "Check the sea",
+    "home.step2.p": "We ask Open-Meteo for waves, wind and water temperature.",
+    "home.step3.h3": "Decide calmly",
+    "home.step3.p": "Compare, and when in doubt always follow the flag and the lifeguards.",
+    "home.safety.h2": "The flag rules",
+    "home.safety.p": "Onada provides indicative data. The official beach signal and the lifeguards' instructions always take priority.",
+
+    "beaches.h1": "Barcelona beaches",
+    "beaches.lead": "Six city beaches, from west to east. Search by name, filter by district or sort by length.",
+    "beaches.filters.hide": "Hide filters",
+    "beaches.filters.show": "Show filters",
+    "beaches.search.label": "Search a beach",
+    "beaches.search.ph": "For example: Bogatell",
+    "beaches.district.label": "District",
+    "beaches.district.all": "All",
+    "beaches.sort.label": "Sort by",
+    "beaches.sort.name": "Name (A-Z)",
+    "beaches.sort.lenasc": "Length (shortest first)",
+    "beaches.sort.lendesc": "Length (longest first)",
+    "beaches.caption": "Urban beaches of Barcelona",
+    "beaches.th.name": "Beach",
+    "beaches.th.district": "District",
+    "beaches.th.length": "Length (m)",
+    "beaches.th.vibe": "Vibe",
+    "beaches.th.sea": "Sea",
+    "beaches.link": "See the sea",
+    "beaches.count": "Showing {n} of {total} beaches",
+    "beaches.none": "No beach matches your search.",
+    "beaches.note": "Approximate lengths: the sources consulted differ by a few metres.",
+    "vibe.sant-sebastia": "Seafaring tradition and sailing clubs",
+    "vibe.barceloneta": "The oldest and busiest",
+    "vibe.nova-icaria": "Quiet and family-friendly",
+    "vibe.bogatell": "Sporty, with leisure areas",
+    "vibe.mar-bella": "Youthful, with a naturist area",
+    "vibe.nova-mar-bella": "Calm and less crowded",
+
+    "sea.h1": "The sea today",
+    "sea.lead": "Pick a beach and check the weather and the sea right now.",
+    "sea.beach.label": "Beach",
+    "sea.refresh": "Refresh data",
+    "sea.loading": "Loading sea data…",
+    "sea.error": "We couldn't get the data right now. Check your connection and try again.",
+    "sea.nowaves": "No wave data for this point.",
+    "sea.updated": "Data from {hora}",
+    "sea.card.air": "Air",
+    "sea.card.wind": "Wind",
+    "sea.card.sky": "Sky",
+    "sea.card.waves": "Waves",
+    "sea.card.period": "Wave period",
+    "sea.card.water": "Water",
+    "sea.state.label": "Indicative guide",
+    "sea.state.calm": "Calm sea",
+    "sea.state.moderate": "Moderate sea",
+    "sea.state.rough": "Rough sea",
+    "sea.disclaimer": "Indicative data. Always follow the beach flag and the lifeguards' instructions.",
+    "sea.waves.note": "Waves and water temperature come from a low-resolution marine model (cells several kilometres wide): they are a guide for the area, not a measurement of each beach.",
+    "sea.flags.h2": "What each flag means",
+    "sea.flags.caption": "Bathing flags",
+    "sea.flags.th.flag": "Flag",
+    "sea.flags.th.meaning": "Meaning",
+    "flag.green": "Green",
+    "flag.green.m": "Bathing allowed in good conditions.",
+    "flag.yellow": "Yellow",
+    "flag.yellow.m": "Caution: risky bathing, listen to the lifeguards.",
+    "flag.red": "Red",
+    "flag.red.m": "Bathing prohibited.",
+    "sky.clear": "Clear",
+    "sky.partly": "Partly cloudy",
+    "sky.overcast": "Overcast",
+    "sky.fog": "Fog",
+    "sky.drizzle": "Drizzle",
+    "sky.rain": "Rain",
+    "sky.snow": "Snow",
+    "sky.showers": "Showers",
+    "sky.storm": "Thunderstorm",
+    "dir.N": "N", "dir.NE": "NE", "dir.E": "E", "dir.SE": "SE",
+    "dir.S": "S", "dir.SW": "SW", "dir.W": "W", "dir.NW": "NW",
+
+    "contact.h1": "Contact",
+    "contact.lead": "Is a beach missing, is some data wrong, or do you want to suggest something? Write to us. This is a demo: the form does not send data to any server.",
+    "form.name": "Name",
+    "form.name.ph": "Your name",
+    "form.email": "Email",
+    "form.email.ph": "name@email.com",
+    "form.type": "Type of enquiry",
+    "form.type.ph": "Choose an option",
+    "form.type.beach": "Suggest a beach",
+    "form.type.data": "Correct some data",
+    "form.type.other": "Other enquiry",
+    "form.msg": "Message",
+    "form.msg.ph": "Write your message (between 10 and 300 characters)",
+    "form.count": "{n} of 300 characters",
+    "form.consent": "I agree that my message is used only to reply to me.",
+    "form.send": "Send message",
+    "form.reset": "Clear",
+    "err.required": "This field is required.",
+    "err.email": "Enter a valid email, for example name@email.com.",
+    "err.min": "Write at least {min} characters.",
+    "err.select": "Choose an option from the list.",
+    "err.consent": "You must accept to continue.",
+    "form.ok": "Thank you, {nombre}! We have received your message (demo: it has not been sent to any server)."
+  }
+};
+
+/* Idioma activo. Se lee de localStorage si existe; si no, del navegador. */
+let idiomaActivo = "es";
+
+/* Devuelve el texto de una clave en el idioma activo.
+   Los marcadores {nombre} se sustituyen con el objeto de valores. */
+function t(clave, valores) {
+  let texto = (TRADUCCIONES[idiomaActivo] && TRADUCCIONES[idiomaActivo][clave]) || TRADUCCIONES.es[clave] || clave;
+  if (valores) {
+    for (const marcador in valores) {
+      texto = texto.replace("{" + marcador + "}", valores[marcador]);
+    }
+  }
+  return texto;
+}
+
+/* Recorre el documento y traduce todos los elementos marcados:
+   - data-i18n="clave"            -> cambia el texto del elemento
+   - data-i18n-attr="attr:clave;" -> cambia atributos (alt, placeholder, aria-label...) */
+function traducirDocumento() {
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+    el.dataset.i18nAttr.split(";").forEach(function (par) {
+      const partes = par.split(":");
+      if (partes.length === 2) {
+        el.setAttribute(partes[0].trim(), t(partes[1].trim()));
+      }
+    });
+  });
+  document.documentElement.lang = idiomaActivo;
+}
+
+/* Cambia el idioma, lo guarda y avisa al resto de scripts de la pagina. */
+function aplicarIdioma(idioma) {
+  if (IDIOMAS.indexOf(idioma) === -1) {
+    idioma = "es";
+  }
+  idiomaActivo = idioma;
+  try {
+    localStorage.setItem("onada-idioma", idioma);
+  } catch (error) {
+    /* sin almacenamiento: el idioma solo dura mientras la pagina esta abierta */
+  }
+  traducirDocumento();
+  document.dispatchEvent(new CustomEvent("idioma-cambiado", { detail: idioma }));
+}
+
+/* Idioma inicial: guardado > idioma del navegador > espanol */
+function idiomaInicial() {
+  try {
+    const guardado = localStorage.getItem("onada-idioma");
+    if (guardado && IDIOMAS.indexOf(guardado) !== -1) {
+      return guardado;
+    }
+  } catch (error) {
+    /* ignorar */
+  }
+  const delNavegador = (navigator.language || "es").slice(0, 2);
+  return IDIOMAS.indexOf(delNavegador) !== -1 ? delNavegador : "es";
+}
